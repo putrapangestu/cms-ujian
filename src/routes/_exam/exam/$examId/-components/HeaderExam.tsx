@@ -6,7 +6,6 @@ type HeaderExamProps = {
   exam: any
 }
 export function HeaderExam({ exam }: HeaderExamProps) {
-  console.log(exam)
   return (
     <div
       className="card shadow-sm mb-4"
@@ -14,7 +13,7 @@ export function HeaderExam({ exam }: HeaderExamProps) {
     >
       <div className="card-body">
         <div className="row align-items-start">
-          <div className="col-md-9">
+          <div className="col-md-4">
             <h4 className="mb-3 text-white">{exam?.title || 'N/A'}</h4>
             <div className="mb-2 text-white">
               <strong>Pelaksanaan:</strong>{' '}
@@ -24,8 +23,35 @@ export function HeaderExam({ exam }: HeaderExamProps) {
               <strong>Waktu:</strong> {exam?.duration || 0} Menit
             </div>
           </div>
-          <div className="col-md-3 text-center">
-            <IconFileText size={60} className="text-white" />
+          <div className="col-md-8">
+            <div
+              className="card h-100"
+              style={{ backgroundColor: '#FDFBEA', color: '#333' }}
+            >
+              <div className="card-body p-3">
+                <h6 className="card-title fw-bold">Peraturan Selama Ujian</h6>
+                <ol
+                  className="small"
+                  style={{ paddingLeft: '20px', marginBottom: '1rem' }}
+                >
+                  <li>
+                    Tidak boleh melakukan tab / berpindah halaman pada saat
+                    ujian sedang berlangsung.
+                  </li>
+                  <li>
+                    Selama ujian tidak diperbolehkan menggunakan kalkulator,
+                    ChatGPT, atau alat bantu AI lainnya dalam bentuk apapun.
+                  </li>
+                </ol>
+                <p
+                  className="small fst-italic mb-0"
+                >
+                  Selamat mengerjakan ujian dengan JUJUR & Amanah untuk mencapai
+                  kemampuan terbaik Anda. Hasil baik akan segera terlihat
+                  setelah usaha keras yang mengiringinya.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>

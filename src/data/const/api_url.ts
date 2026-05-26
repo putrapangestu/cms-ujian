@@ -45,6 +45,7 @@ export const QUESTION_GROUP = {
   UPDATE: '/admin/question-groups/{id}',
   DELETE: '/admin/question-groups/{id}',
   GET_BY_ID: '/question-groups/{id}',
+  UPDATE_RANGE: '/admin/question-groups/bulk-update-range',
 } as const satisfies UrlGroupType
 
 export const QUESTION_CATEGORY = {
@@ -88,6 +89,7 @@ export const EXAM = {
   UPDATE: '/admin/exams/{id}',
   DELETE: '/admin/exams/{id}',
   USERS: '/exams/{id}/user-exams',
+  DELETE_USER: '/admin/user-exams/{id}',
   EXPORT_USERS: '/exams/{id}/user-exams/export',
   QUESTIONS: '/exams/{id}/questions',
   ROLL_QUESTIONS: '/exams/{id}/select-questions',
