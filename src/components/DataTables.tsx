@@ -183,11 +183,11 @@ export const DataTable = <T,>({
             <thead className="">
               <tr>
                 {columns.map((col, idx) => (
-                  <th
-                    key={idx}
-                    className={`text-nowrap ${col.classNameHead} ${isSub ? 'bg-primary-subtle' : ''}`}
-                    style={{ width: col.width }}
-                  >
+                    <th
+                      key={idx}
+                      className={`text-nowrap ${col.classNameHead} ${isSub ? 'bg-primary-subtle' : ''}`}
+                      style={{ width: col.width }}
+                    >
                     {col.header}
                   </th>
                 ))}
