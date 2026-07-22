@@ -15,8 +15,8 @@ import { Route as PublicRouteImport } from './routes/_public'
 import { Route as ExamRouteImport } from './routes/_exam'
 import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
-import { Route as AdminProfileRouteImport } from './routes/admin/profile'
 import { Route as PublicIndexRouteImport } from './routes/_public/index'
+import { Route as AdminProfileRouteImport } from './routes/admin/profile'
 import { Route as AuthLoginRouteImport } from './routes/_auth/login'
 import { Route as UserExamIndexRouteImport } from './routes/user/exam/index'
 import { Route as UserExamHistoryIndexRouteImport } from './routes/user/exam-history/index'
@@ -67,15 +67,15 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminProfileRoute = AdminProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => AdminRoute,
-} as any)
 const PublicIndexRoute = PublicIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => PublicRoute,
+} as any)
+const AdminProfileRoute = AdminProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AdminRoute,
 } as any)
 const AuthLoginRoute = AuthLoginRouteImport.update({
   id: '/login',
@@ -206,8 +206,8 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteWithChildren
   '/user': typeof UserRouteWithChildren
   '/login': typeof AuthLoginRoute
-  '/admin/': typeof AdminIndexRoute
   '/admin/profile': typeof AdminProfileRoute
+  '/admin/': typeof AdminIndexRoute
   '/admin/exam/exam-monitoring': typeof AdminExamExamMonitoringRouteWithChildren
   '/admin/master/student-group': typeof AdminMasterStudentGroupRoute
   '/admin/master/student-master': typeof AdminMasterStudentMasterRoute
@@ -234,8 +234,8 @@ export interface FileRoutesByTo {
   '/': typeof PublicIndexRoute
   '/user': typeof UserRouteWithChildren
   '/login': typeof AuthLoginRoute
-  '/admin': typeof AdminIndexRoute
   '/admin/profile': typeof AdminProfileRoute
+  '/admin': typeof AdminIndexRoute
   '/admin/exam/exam-monitoring': typeof AdminExamExamMonitoringRouteWithChildren
   '/admin/master/student-group': typeof AdminMasterStudentGroupRoute
   '/admin/master/student-master': typeof AdminMasterStudentMasterRoute
@@ -266,9 +266,9 @@ export interface FileRoutesById {
   '/admin': typeof AdminRouteWithChildren
   '/user': typeof UserRouteWithChildren
   '/_auth/login': typeof AuthLoginRoute
+  '/admin/profile': typeof AdminProfileRoute
   '/_public/': typeof PublicIndexRoute
   '/admin/': typeof AdminIndexRoute
-  '/admin/profile': typeof AdminProfileRoute
   '/admin/exam/exam-monitoring': typeof AdminExamExamMonitoringRouteWithChildren
   '/admin/master/student-group': typeof AdminMasterStudentGroupRoute
   '/admin/master/student-master': typeof AdminMasterStudentMasterRoute
@@ -298,8 +298,8 @@ export interface FileRouteTypes {
     | '/admin'
     | '/user'
     | '/login'
-    | '/admin/'
     | '/admin/profile'
+    | '/admin/'
     | '/admin/exam/exam-monitoring'
     | '/admin/master/student-group'
     | '/admin/master/student-master'
@@ -326,8 +326,8 @@ export interface FileRouteTypes {
     | '/'
     | '/user'
     | '/login'
-    | '/admin'
     | '/admin/profile'
+    | '/admin'
     | '/admin/exam/exam-monitoring'
     | '/admin/master/student-group'
     | '/admin/master/student-master'
@@ -357,9 +357,9 @@ export interface FileRouteTypes {
     | '/admin'
     | '/user'
     | '/_auth/login'
+    | '/admin/profile'
     | '/_public/'
     | '/admin/'
-    | '/admin/profile'
     | '/admin/exam/exam-monitoring'
     | '/admin/master/student-group'
     | '/admin/master/student-master'
@@ -435,19 +435,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/admin/profile': {
-      id: '/admin/profile'
-      path: '/profile'
-      fullPath: '/admin/profile'
-      preLoaderRoute: typeof AdminProfileRouteImport
-      parentRoute: typeof AdminRoute
-    }
     '/_public/': {
       id: '/_public/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof PublicIndexRouteImport
       parentRoute: typeof PublicRoute
+    }
+    '/admin/profile': {
+      id: '/admin/profile'
+      path: '/profile'
+      fullPath: '/admin/profile'
+      preLoaderRoute: typeof AdminProfileRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/_auth/login': {
       id: '/_auth/login'
@@ -652,8 +652,8 @@ const AdminExamExamMonitoringRouteWithChildren =
   )
 
 interface AdminRouteChildren {
-  AdminIndexRoute: typeof AdminIndexRoute
   AdminProfileRoute: typeof AdminProfileRoute
+  AdminIndexRoute: typeof AdminIndexRoute
   AdminExamExamMonitoringRoute: typeof AdminExamExamMonitoringRouteWithChildren
   AdminMasterStudentGroupRoute: typeof AdminMasterStudentGroupRoute
   AdminMasterStudentMasterRoute: typeof AdminMasterStudentMasterRoute
@@ -672,8 +672,8 @@ interface AdminRouteChildren {
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
-  AdminIndexRoute: AdminIndexRoute,
   AdminProfileRoute: AdminProfileRoute,
+  AdminIndexRoute: AdminIndexRoute,
   AdminExamExamMonitoringRoute: AdminExamExamMonitoringRouteWithChildren,
   AdminMasterStudentGroupRoute: AdminMasterStudentGroupRoute,
   AdminMasterStudentMasterRoute: AdminMasterStudentMasterRoute,

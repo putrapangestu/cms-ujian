@@ -1,3 +1,17 @@
+[data-bs-theme='dark'][data-color-theme='Sipjaki_Theme']:root,
+[data-bs-theme='light'][data-color-theme='Sipjaki_Theme']:root {
+  --bs-primary: #1A4043;
+  --bs-primary-rgb: 26, 64, 67;
+  --bs-light-primary: #f0f5f5;
+  --bs-primary-bg-subtle: #f0f5f5;
+  --bs-secondary: #C8AA74;
+  --bs-secondary-rgb: 200, 170, 116;
+  --bs-light-secondary: #faf7f0;
+  --bs-secondary-bg-subtle: #faf7f0;
+  --bs-link-color: #1A4043;
+  --bs-link-hover-color: #DEC282;
+}
+
 .img-error-fallback {
   object-fit: contain !important;
   background-color: #e9e9e9 !important;
@@ -602,4 +616,16 @@
 }
 .hover-row:hover {
   background-color: rgba(0, 0, 0, 0.04);
+}
+
+/* Responsive min-height for Auth Left Panel */
+@media (min-width: 1200px) {
+  .auth-left-panel {
+    min-height: 100vh !important;
+  }
+}
+@media (max-width: 1199.98px) {
+  .auth-left-panel {
+    min-height: 120px !important;
+  }
 }

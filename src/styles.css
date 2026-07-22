@@ -13,30 +13,30 @@
 
 @layer utilities {
   .text-primary {
-    color: #214545;
+    color: #1A4043;
   }
 
   .bg-primary {
-    background-color: #214545;
+    background-color: #1A4043;
   }
 
   .border-primary {
-    border-color: #214545;
+    border-color: #1A4043;
   }
 
   .text-secondary {
-    color: #00af81;
+    color: #DEC282;
   }
 
   .bg-secondary {
-    background-color: #00af81;
+    background-color: #DEC282;
   }
 
   .border-secondary {
-    border-color: #00af81;
+    border-color: #DEC282;
   }
 
   .hover-secondary:hover {
-    background-color: #008f6a;
+    background-color: #C8AA74;
   }
 }
