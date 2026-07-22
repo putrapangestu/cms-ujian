@@ -899,7 +899,7 @@ function RouteComponent() {
                           {
                             summary?.summary?.category_scores?.find(
                               (item) =>
-                                item.category_name?.toLowerCase() === type
+                                item.category_code?.toLowerCase() === type || item.category_name?.toLowerCase() === type
                             )?.score ?? 0
                           }
                         </span>
