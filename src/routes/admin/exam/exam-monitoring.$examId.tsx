@@ -479,7 +479,26 @@ const MonitoringRow = memo(({ id, index, examId }: { id: string; index: number; 
     refreshKey: EXAM_MONITORING.DETAIL.replace('{id}', examId),
   });
 
+  const { trigger: resume } = useMutationAction(EXAM_MONITORING.RESUME, 'post', {
+    refreshKey: EXAM_MONITORING.DETAIL.replace('{id}', examId),
+  });
+
   if (!participant) return null;
+
+  const handleResume = () => {
+    Swal.fire({
+      title: 'Teruskan Ujian',
+      text: `Teruskan ujian untuk ${participant.name}? Jawaban dan sisa waktu dilanjutkan.`,
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonText: 'Ya, Teruskan',
+      cancelButtonText: 'Batal'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        resume({ user_exam_id: participant.user_exam_id });
+      }
+    });
+  };
 
   const handleForceSubmit = () => {
     Swal.fire({
@@ -565,6 +584,14 @@ const MonitoringRow = memo(({ id, index, examId }: { id: string; index: number; 
           disabled={participant.status === 'finished'}
         >
           Keluar Ujian
+        </button>
+
+        <button
+          className="btn btn-sm btn-primary"
+          onClick={handleResume}
+          disabled={participant.status !== 'finished'}
+        >
+          Teruskan Ujian
         </button>
 
         <button
