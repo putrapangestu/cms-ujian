@@ -40,7 +40,7 @@ function RouteComponent() {
   }
 
   const columns: ColumnDef<StudentGroupDataType>[] = [
-    { header: '#', cell: (_, i) => (page - 1) * 15 + i + 1 },
+    { header: '#', cell: (_, i) => i + 1 },
     { header: 'Nama', accessorKey: 'name' },
     {
       header: 'Kapasitas Maksimal Siswa',
@@ -166,6 +166,7 @@ function RouteComponent() {
             columns={columns}
             showPageSize={false}
             pageIndex={page || 1}
+            pageSize={15}
             rowCount={data?.pagination?.total_items || 0}
             onPageChange={setPage}
             manualPagination
