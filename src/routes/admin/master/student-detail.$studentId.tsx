@@ -109,7 +109,7 @@ function RouteComponent() {
   }
 
   const columns: ColumnDef<any>[] = [
-    { header: '#', cell: (_, i) => (page - 1) * 10 + i + 1 },
+    { header: '#', cell: (_, i) => i + 1 },
     { 
       header: 'Nama Ujian', 
       cell: (v) => (
