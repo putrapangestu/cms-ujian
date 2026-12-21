@@ -40,7 +40,7 @@ function RouteComponent() {
   }
 
   const columns: ColumnDef<StudentGroupDataType>[] = [
-    { header: '#', cell: (_, i) => i + 1 },
+    { header: '#', cell: (_, i) => (page - 1) * 15 + i + 1 },
     { header: 'Nama', accessorKey: 'name' },
     {
       header: 'Kapasitas Maksimal Siswa',
@@ -115,7 +115,11 @@ function RouteComponent() {
 
   const { data } = useQueryData<
     ApiResponsePaginationType<StudentGroupDataType>
-  >(STUDENT_GROUP.GET)
+  >(STUDENT_GROUP.GET, {
+    page,
+    per_page: 15,
+    search: search || undefined,
+  })
 
   const clickOpenModalHandle = (studentGroup?: StudentGroupDataType) => {
     setIsEdit(studentGroup ? true : false)
@@ -145,7 +149,10 @@ function RouteComponent() {
             <div className="input-group input-group-sm w-auto">
               <DebouncedInput
                 value={search}
-                onChange={(v) => setSearch(String(v))}
+                onChange={(v) => {
+                  setSearch(String(v))
+                  setPage(1)
+                }}
                 className="form-control bg-white"
                 placeholder="cari..."
               />
@@ -159,7 +166,7 @@ function RouteComponent() {
             columns={columns}
             showPageSize={false}
             pageIndex={page || 1}
-            rowCount={data?.data?.length || 0}
+            rowCount={data?.pagination?.total_items || 0}
             onPageChange={setPage}
             manualPagination
           />

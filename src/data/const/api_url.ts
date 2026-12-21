@@ -110,6 +110,7 @@ export const EXAM_MONITORING = {
   DETAIL: '/exam-monitoring/realtime/{id}',
   FORCE_SUBMIT: '/exam-monitoring/force-submit',
   UNBLOCK: '/exam-monitoring/unblock',
+  RESUME: '/exam-monitoring/resume',
   RESET: '/exam-monitoring/reset',
 } as const satisfies UrlGroupType
 

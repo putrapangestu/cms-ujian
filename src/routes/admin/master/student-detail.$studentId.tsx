@@ -187,8 +187,8 @@ function RouteComponent() {
       {/* Profile & Summary Section */}
       <div className="row g-4">
         {/* Profile Card */}
-        <div className="col-12 col-xl-8">
-          <div className="card h-100 border-0 shadow-sm">
+        <div className="col-12 col-xl-8 d-flex flex-column gap-3">
+          <div className="card border-0 shadow-sm">
             <div className="card-body p-4">
               <div className="d-flex align-items-start gap-4">
                 <div 
@@ -228,6 +228,38 @@ function RouteComponent() {
               </div>
             </div>
           </div>
+
+          {/* Rata-rata skor tepat di bawah profil */}
+          <div className="row g-3">
+            <div className="col-12 col-md-6">
+              <div className="card border-0 shadow-sm h-100">
+                <div className="card-body d-flex align-items-center gap-3">
+                  <div className="bg-primary p-3 rounded">
+                    <IconCertificate size={28} className="text-white" />
+                  </div>
+                  <div>
+                    <div className="text-muted small fw-semibold text-uppercase">Rata-rata SKD</div>
+                    <h3 className="fw-bold mb-0">{averageScoreSkd}</h3>
+                    <small className="text-muted">{totalExamSkd} ujian</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="col-12 col-md-6">
+              <div className="card border-0 shadow-sm h-100">
+                <div className="card-body d-flex align-items-center gap-3">
+                  <div className="bg-warning p-3 rounded">
+                    <IconClipboardCheck size={28} className="text-dark" />
+                  </div>
+                  <div>
+                    <div className="text-muted small fw-semibold text-uppercase">Rata-rata Pretest</div>
+                    <h3 className="fw-bold mb-0">{averageScorePretest}</h3>
+                    <small className="text-muted">{totalExamPretest} ujian</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Summary Cards */}
@@ -241,30 +273,6 @@ function RouteComponent() {
                 <div>
                   <div className="text-muted small fw-semibold text-uppercase">Total Ujian Selesai</div>
                   <h3 className="fw-bold mb-0">{totalExamUser.length || 0}</h3>
-                </div>
-              </div>
-            </div>
-            <div className="card border-0 shadow-sm flex-grow-1">
-              <div className="card-body d-flex align-items-center gap-3">
-                <div className="bg-primary p-3 rounded">
-                  <IconCertificate size={28} className="text-white" />
-                </div>
-                <div>
-                  <div className="text-muted small fw-semibold text-uppercase">Rata-rata SKD</div>
-                  <h3 className="fw-bold mb-0">{averageScoreSkd}</h3>
-                  <small className="text-muted">{totalExamSkd} ujian</small>
-                </div>
-              </div>
-            </div>
-            <div className="card border-0 shadow-sm flex-grow-1">
-              <div className="card-body d-flex align-items-center gap-3">
-                <div className="bg-warning p-3 rounded">
-                  <IconClipboardCheck size={28} className="text-dark" />
-                </div>
-                <div>
-                  <div className="text-muted small fw-semibold text-uppercase">Rata-rata Pretest</div>
-                  <h3 className="fw-bold mb-0">{averageScorePretest}</h3>
-                  <small className="text-muted">{totalExamPretest} ujian</small>
                 </div>
               </div>
             </div>
