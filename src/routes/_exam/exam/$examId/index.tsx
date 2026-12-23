@@ -15,7 +15,6 @@ import { LegendExam } from './-components/LegendExam'
 import type { ExamDetailDataType } from '@/data/validations/exam_schema'
 import QuestionCard from './-components/QuestionCard'
 import styles from './styles/ExamPage.module.css'
-import dayjs from 'dayjs'
 import { useAnswerStore } from '@/data/store/answer_store'
 import Swal from 'sweetalert2'
 
@@ -37,6 +36,8 @@ function RouteComponent() {
   const [answers, setAnswers] = useState<Record<number, string>>({})
   const [timeRemaining, setTimeRemaining] = useState(0)
   const timeRemainingRef = useRef(timeRemaining)
+  // Batas waktu dalam skala performance.now(), tidak terpengaruh jam perangkat
+  const deadlineRef = useRef(0)
 
   const [hasSubmitted, setHasSubmitted] = useState(false)
   const [summary, setSummary] = useState<any>(null)
@@ -66,15 +67,46 @@ function RouteComponent() {
     setCurrentExam,
     markAsSynced,
     clearExamAnswers,
+    hydrateExamAnswers,
     markQuestionSynced,
     getPendingAnswers,
   } = useAnswerStore()
 
+  // Isi ulang jawaban dari server (setelah refresh atau diteruskan admin).
+  // Sengaja tanpa cache SWR supaya data lama tidak menimpa jawaban baru.
   useEffect(() => {
-    if (examId) {
-      clearExamAnswers(examId)
-    }
-  }, [examId, clearExamAnswers])
+    if (!user?.id || !examId) return
+
+    // Perangkat dipakai bergantian: buang jawaban milik siswa sebelumnya
+    const ownerKey = `last_user_exam_${examId}`
+    const owner = localStorage.getItem(ownerKey)
+    if (owner && owner !== String(user.id)) clearExamAnswers(examId)
+    localStorage.setItem(ownerKey, String(user.id))
+
+    const since = new Date().toISOString()
+    apiClient
+      .get(EXAM.GET_QUESTIONS_USER.replace('{id}', examId).replace('{userId}', user.id))
+      .then((res) => {
+        const detail = res?.data?.data
+        if (detail?.user_exam?.status !== 'in_progress') {
+          clearExamAnswers(examId)
+          return
+        }
+
+        const saved = detail.questions.flatMap((q: any) => {
+          const value = q.question_option_id || q.answer
+          if (!value) return []
+          return [{
+            questionId: q.question_id,
+            answer: Array.isArray(value) ? JSON.stringify(value) : value,
+          }]
+        })
+        hydrateExamAnswers(examId, saved, since)
+      })
+      .catch(() => {
+        // Offline: pakai jawaban lokal yang ada
+      })
+  }, [examId, user?.id, clearExamAnswers, hydrateExamAnswers])
 
   const { data, isValidating } = useQueryDataPersistent<
     ApiResponseType<'single', ExamDetailDataType>
@@ -303,18 +335,16 @@ function RouteComponent() {
   useEffect(() => {
     // Cegah timer pakai data cache localStorage yang status/start_time-nya sudah obsolete
     if (data?.data?.user_exam.status !== 'in_progress') return
-    if (!data?.data?.user_exam.start_time || !data?.data?.exam.duration) return
+    if (data?.data?.time_remaining == null) return
     // Tunggu background fetch selesai agar data bukan dari localStorage fallback
     if (isValidating) return
 
-    const startTime = dayjs(data.data.user_exam.start_time)
-    const endTime = startTime.add(data.data.exam.duration, 'minute')
+    deadlineRef.current = performance.now() + data.data.time_remaining * 1000
 
     let timer: NodeJS.Timeout
 
     const updateCountdown = () => {
-      const now = dayjs()
-      const diff = endTime.diff(now, 'second')
+      const diff = Math.ceil((deadlineRef.current - performance.now()) / 1000)
 
       if (diff <= 0) {
         setTimeRemaining(0)
@@ -583,6 +613,12 @@ function RouteComponent() {
         const res = await apiClient.get(EXAM.GET_QUESTIONS_USER.replace('{id}', examId).replace('{userId}', user.id))
         const userExam = res?.data?.data?.user_exam
         if (!userExam) return
+
+        // Koreksi hitung mundur (perangkat sempat tidur / data dari cache)
+        const serverRemaining = res.data.data.time_remaining
+        if (userExam.status === 'in_progress' && serverRemaining != null) {
+          deadlineRef.current = performance.now() + serverRemaining * 1000
+        }
 
         if (userExam.status === 'completed' && !isSubmitting.current) {
           isSubmitting.current = true

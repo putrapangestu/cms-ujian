@@ -25,6 +25,11 @@ type AnswerStoreType = {
   toggleDoubtful: (examId: string, questionId: string) => void
   getAnswer: (examId: string, questionId: string) => AnswerType | undefined
   getExamAnswers: (examId: string) => AnswerType[]
+  hydrateExamAnswers: (
+    examId: string,
+    serverAnswers: Array<{ questionId: string; answer: string }>,
+    since: string,
+  ) => void
   clearExamAnswers: (examId: string) => void
   clearAllAnswers: () => void
   setCurrentExam: (examId: string) => void
@@ -91,6 +96,30 @@ export const useAnswerStore = create<AnswerStoreType>()(
         return Object.entries(allAnswers)
           .filter(([key]) => key.startsWith(`${examId}_`))
           .map(([_, answer]) => answer)
+      },
+
+      // Samakan dengan jawaban di server. Jawaban lokal yang belum terkirim,
+      // atau dibuat setelah `since`, tetap dipakai.
+      hydrateExamAnswers: (examId, serverAnswers, since) => {
+        set((state) => {
+          const prefix = `${examId}_`
+          const newAnswers = { ...state.answers }
+          Object.entries(newAnswers).forEach(([key, local]) => {
+            const isNewer = !local.synced || local.answeredAt >= since
+            if (key.startsWith(prefix) && !(isNewer && local.answer !== '')) {
+              delete newAnswers[key]
+            }
+          })
+          serverAnswers.forEach(({ questionId, answer }) => {
+            newAnswers[prefix + questionId] ??= {
+              questionId,
+              answer,
+              answeredAt: since,
+              synced: true,
+            }
+          })
+          return { answers: newAnswers }
+        })
       },
 
       // Clear Exam Answers

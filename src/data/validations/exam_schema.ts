@@ -98,6 +98,7 @@ export type ExamDetailDataType = {
   questions: QuestionDataType[]
   student: StudentExamDataType
   user_exam: UserExamDataType
+  time_remaining?: number | null
 }
 
 export type UserAnswerDataType = {
